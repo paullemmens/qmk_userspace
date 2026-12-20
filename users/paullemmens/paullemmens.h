@@ -32,26 +32,31 @@
 #define _GRAVE_     LT(0, ALGR(KC_GRAVE))
 #define _UMLAU_     LT(0, ALGR(S(KC_QUOTE)))
 #define _CIRCFL     LT(0, ALGR(KC_CIRC))
-// Home row mods
-#define LGUI__Z     LGUI_T(KC_Z)
-#define V_LCTRL     LCTL_T(KC_V)
-#define B_LCTRL     LCTL_T(KC_B)
-#define V__LCMD     LCMD_T(KC_V)
-#define N_RCTRL     RCTL_T(KC_N)
-#define M_RCTRL     RCTL_T(KC_M)
-#define M__RCMD     RCMD_T(KC_M)
+
+// Home row mods: generic
 #define D_LSHFT     LSFT_T(KC_D)
 #define K_RSHFT     RSFT_T(KC_K)
 #define BS_LALT     LALT_T(KC_BSPC)
 #define ENT_RSF     RSFT_T(KC_ENT)
+
+// Home row mods: macOS
+#define V__LCMD     LCMD_T(KC_V)
+#define M__RCMD     RCMD_T(KC_M)
+#define B_LCTRL     LCTL_T(KC_B)
+#define N_RCTRL     RCTL_T(KC_N)
+
+// Home row mods: windows
+#define Z_LGUI      LGUI_T(KC_Z)
+#define V_LCTL      LCTL_T(KC_V)
+#define M_RCTL      RCTL_T(KC_M)
+#define B_LGUI      LGUI_T(KC_B)
+#define N_RGUI      RGUI_T(KC_N)
+
+
 // Layer toggles
 #define R_ADJST     LT(_ADJUST, KC_R)
 #define F_RAISE     LT(_RAISE, KC_F)
 #define SPC_LWR     LT(_LOWER, KC_SPC)
-
-// FIXME: figure out smart way for adjusting to macos vs windows so I don't need the extra layer no more
-/* #define OS_LCMD     KC_LCMD */
-#define OS_LCMD     OSM(MOD_LGUI)
 
 #define DEL_RAI     LT(_RAISE, KC_DEL)
 #define ESC_RAI     LT(_RAISE, KC_ESC)
@@ -59,10 +64,10 @@
 #define G_LOWER     LT(_LOWER, KC_G)
 #define J_RAISE     LT(_RAISE, KC_J)
 #define U_ADJST     LT(_ADJUST, KC_U)
-#define DEFAU_L     DF(_MOD_QWERTY)
-#define CL_QWER     DF(_QWERTY)
-#define MODQWER     DF(_MOD_QWERTY)
-#define COLEMAK     DF(_COLEMAK)
+#define DEFAU_L     PDF(_MOD_QWERTY)
+#define WINDO_L     PDF(_MOD_QW_WIN)
+#define CL_QWER     TG(_QWERTY) // clean qwerty
+#define COLEMAK     TG(_COLEMAK)
 
 // https://precondition.github.io/home-row-mods#using-non-basic-keycodes-in-mod-taps
 enum custom_keycodes {
@@ -78,6 +83,7 @@ enum custom_keycodes {
 /* My layers are: */
 enum userspace_layers {
     _MOD_QWERTY = 0,
+    _MOD_QW_WIN,
     _QWERTY,
     _COLEMAK,
 
@@ -104,11 +110,19 @@ enum userspace_layers {
 
 #define _____________MOD_QWERTY_L1_________________       KC_Q,    KC_W,    KC_E,    R_ADJST, KC_T
 #define _____________MOD_QWERTY_L2_________________       KC_A,    KC_S,    D_LSHFT, F_RAISE, G_LOWER
-#define _____________MOD_QWERTY_L3_________________       LGUI__Z, KC_X,    KC_C,    V__LCMD, B_LCTRL 
+#define _____________MOD_QWERTY_L3_________________       Z_LGUI,  KC_X,    KC_C,    V__LCMD, B_LCTRL 
 
 #define _____________MOD_QWERTY_R1_________________       KC_Y,    U_ADJST, KC_I,    KC_O,    KC_P
 #define _____________MOD_QWERTY_R2_________________       H_LOWER, J_RAISE, K_RSHFT, KC_L,    KC_SCLN, KC_QUOT
 #define _____________MOD_QWERTY_R3_________________       N_RCTRL, M__RCMD, KC_COMM, KC_DOT,  KC_SLSH
+
+#define _____________MOD_QWERTY_WIN_L1_____________       KC_Q,    KC_W,    KC_E,    R_ADJST, KC_T
+#define _____________MOD_QWERTY_WIN_L2_____________       KC_A,    KC_S,    D_LSHFT, F_RAISE, G_LOWER
+#define _____________MOD_QWERTY_WIN_L3_____________       Z_LGUI,  KC_X,    KC_C,    V_LCTL,  B_LGUI 
+
+#define _____________MOD_QWERTY_WIN_R1_____________       KC_Y,    U_ADJST, KC_I,    KC_O,    KC_P
+#define _____________MOD_QWERTY_WIN_R2_____________       H_LOWER, J_RAISE, K_RSHFT, KC_L,    KC_SCLN, KC_QUOT
+#define _____________MOD_QWERTY_WIN_R3_____________       N_RGUI,  M_RCTL,  KC_COMM, KC_DOT,  KC_SLSH
 
 #define _________________COLEMAK_L1________________       KC_Q,    KC_W,    KC_F,    KC_P,    KC_G
 #define _________________COLEMAK_L2________________       KC_A,    KC_R,    KC_S,    KC_T,    KC_D
