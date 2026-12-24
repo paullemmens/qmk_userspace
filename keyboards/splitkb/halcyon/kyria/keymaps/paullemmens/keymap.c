@@ -14,7 +14,7 @@
     LAYOUT_split_3x6_5_hlc(__VA_ARGS__, \
         KC_MUTE, KC_NO, KC_NO, KC_NO, KC_NO, \
         KC_MUTE, KC_NO, KC_NO, KC_NO, KC_NO)
-#include "kyria_keymap.inc"
+#include "keymap.inc"
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {

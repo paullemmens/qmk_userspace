@@ -58,7 +58,7 @@ qk_tap_dance_action_t tap_dance_actions[] = {
 
 // Keep the physical layout target-specific; layer data is shared.
 #define LAYOUT_wrapper(...) LAYOUT(__VA_ARGS__)
-#include "kyria_keymap.inc"
+#include "keymap.inc"
 
 #ifdef OLED_ENABLE
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
