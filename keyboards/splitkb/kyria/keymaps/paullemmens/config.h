@@ -113,6 +113,8 @@
 // Encoder settings.
 // Allows media codes to properly register in macros and rotary encoder code
 #define TAP_CODE_DELAY 10
+// Standard Kyria encoder order: left 0, right 1.
+#define PAULLEMMENS_RIGHT_ENCODER_INDEX 1
 
 #if defined(KEYBOARD_splitkb_kyria_rev1)
   #define ENCODER_DIRECTION_FLIP

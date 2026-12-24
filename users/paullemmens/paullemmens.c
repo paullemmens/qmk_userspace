@@ -25,6 +25,118 @@
 #include "print.h"
 #endif
 
+#ifdef ENCODER_ENABLE
+static bool is_alt_tab_active = false;
+static uint16_t alt_tab_timer = 0;
+
+#ifndef PAULLEMMENS_RIGHT_ENCODER_INDEX
+#    define PAULLEMMENS_RIGHT_ENCODER_INDEX 1
+#endif
+
+bool encoder_update_user(uint8_t index, bool clockwise) {
+    if (index == 0) {
+        switch (get_highest_layer(layer_state)) {
+            // Move and move to windows in i3-wm or using Rectangle in macOS.
+            case _RAISE:
+                if (clockwise) {
+                    if (user_config.macos_enabled) {
+                        tap_code16(LCTL(LOPT(LCMD(KC_RIGHT))));
+                    }
+                    else {
+                        tap_code16(LGUI(KC_RIGHT));
+                    }
+                } else {
+                    if (user_config.macos_enabled) {
+                        tap_code16(LCTL(LOPT(LCMD(KC_LEFT))));
+                    }
+                    else {
+                        tap_code16(LGUI(KC_LEFT));
+                    }
+                }
+                break;
+            // Volume control on adjust
+            case _ADJUST:
+                if (clockwise) {
+                    tap_code(KC_VOLU);
+                } else {
+                    tap_code(KC_VOLD);
+                }
+                break;
+            case _LOWER:
+                if (clockwise) {
+                    tap_code16(RCMD(KC_TILD));
+                } else {
+                    tap_code16(RSFT(RCMD(KC_TILD)));
+                }
+                break;
+            // Alt-tab code from https://docs.splitkb.com/hc/en-us/articles/360010513760-How-can-I-use-a-rotary-encoder-
+            default:
+                if (clockwise) {
+                    if (!is_alt_tab_active) {
+                        is_alt_tab_active = true;
+                        if (user_config.macos_enabled) {
+                            register_code(KC_LCMD);
+                        }
+                        else {
+                            register_code(KC_LALT);
+                        }
+                    }
+                    alt_tab_timer = timer_read();
+                    tap_code16(KC_TAB);
+                } else {
+                    alt_tab_timer = timer_read();
+                    tap_code16(S(KC_TAB));
+                }
+                break;
+        }
+    } else if (index == PAULLEMMENS_RIGHT_ENCODER_INDEX) {
+        switch (get_highest_layer(layer_state)) {
+            case _LOWER:
+                // Ctrl+left/right to move between words
+                if (user_config.macos_enabled) {
+                    if (clockwise) {
+                        tap_code16(LOPT(KC_RIGHT));
+                    } else {
+                        tap_code16(LOPT(KC_LEFT));
+                    }
+                } else {
+                    if (clockwise) {
+                        tap_code16(C(KC_RIGHT));
+                    } else {
+                        tap_code16(C(KC_LEFT));
+                    }
+                }
+                break;
+            default:
+                // Page up/Page down
+                if (clockwise) {
+                    tap_code(KC_PGDN);
+                } else {
+                    tap_code(KC_PGUP);
+                }
+                break;
+        }
+    }
+
+    // Keep false to suppress keyboard-level encoder handling.
+    return false;
+}
+
+void matrix_scan_user(void) {
+    if (is_alt_tab_active) {
+        if (timer_elapsed(alt_tab_timer) > 750) {
+            if (user_config.macos_enabled) {
+                unregister_code(KC_LCMD);
+            }
+            else {
+                unregister_code(KC_LALT);
+            }
+            is_alt_tab_active = false;
+        }
+    }
+}
+#endif
+
 #if defined(TAPPING_TERM_PER_KEY)
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
