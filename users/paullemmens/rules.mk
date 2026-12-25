@@ -23,5 +23,10 @@ UNICODE_ENABLE = no
 CAPS_WORD_ENABLE = yes
 REPEAT_KEY_ENABLE = yes
 
+# Make the userspace sources available even when USER_NAME selects another
+# userspace (for example halcyon_modules).
+ifneq ($(QMK_USERSPACE),)
+VPATH += $(QMK_USERSPACE)/users/paullemmens
+endif
 SRC += paullemmens.c
 SRC += persistent.c
