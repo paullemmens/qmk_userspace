@@ -183,3 +183,4 @@ void caps_word_set_user(bool active) {
         gpio_write_pin_high(24);
     }
 }
+#endif // defined(KEYBOARD_splitkb_kyria_rev1) || defined(KEYBOARD_splitkb_kyria_rev2) 
