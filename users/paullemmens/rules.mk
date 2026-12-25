@@ -1,5 +1,5 @@
 # Settings to save space via https://docs.qmk.fm/#/squeezing_avr.
-LTO_ENABLE = yes
+#LTO_ENABLE = yes
 #
 CONSOLE_ENABLE = no
 COMMAND_ENABLE = no
