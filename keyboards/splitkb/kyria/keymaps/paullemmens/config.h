@@ -129,5 +129,8 @@
 
 
 // https://docs.splitkb.com/hc/en-us/articles/5799711553820-Power-LED
-#define LED_CAPS_LOCK_PIN 24
-#define LED_PIN_ON_STATE 0
+// This applies only to my older rev1 and rev2 kyrias.
+#if defined(KEYBOARD_splitkb_kyria_rev1) || defined(KEYBOARD_splitkb_kyria_rev2) 
+  #define LED_CAPS_LOCK_PIN 24
+  #define LED_PIN_ON_STATE 0
+#endif
