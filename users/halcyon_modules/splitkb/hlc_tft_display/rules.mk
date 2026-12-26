@@ -1,6 +1,10 @@
 SRC += $(USER_PATH)/splitkb/hlc_tft_display/hlc_tft_display.c
 POST_CONFIG_H += $(USER_PATH)/splitkb/hlc_tft_display/config.h
 
+# hlc_tft_display.c references these QMK feature implementations.
+WPM_ENABLE = yes
+CAPS_WORD_ENABLE = yes
+
 # Fonts
 SRC += $(USER_PATH)/splitkb/hlc_tft_display/graphics/fonts/Retron2000-27.qff.c \
        $(USER_PATH)/splitkb/hlc_tft_display/graphics/fonts/Retron2000-underline-27.qff.c

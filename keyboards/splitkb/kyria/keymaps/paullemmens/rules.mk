@@ -1,7 +1,8 @@
-RGBLIGHT_ENABLE = yes      # Enable keyboard RGB underglow
-RGB_MATRIX_ENABLE = no     # Enable RGB matrix
 OLED_ENABLE = yes          # Enables the use of OLED displays
+
 ENCODER_ENABLE = yes       # Enables the use of one or more encoders
+ENCODER_MAP_ENABLE = no
+
 WPM_ENABLE = yes
 VELOCIKEY_ENABLE = yes
 KEY_LOCK_ENABLE = no

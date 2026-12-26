@@ -4,6 +4,8 @@
 #include "halcyon.h"
 #include "hlc_tft_display.h"
 #include "eeconfig.h"
+#include "wpm.h"
+#include "caps_word.h"
 
 #include "persistent.h"
 
