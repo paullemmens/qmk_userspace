@@ -175,6 +175,6 @@ enum userspace_layers {
 #define _________________ADJUST_L3_________________       UG_SATD,  UG_HUED, UG_VALD, UG_SPDD, UG_PREV
 #endif // RGBLIGHT_ENABLE
 
-#define _________________ADJUST_R1_________________       CG_SWAP,  KC_AMPR, KC_ASTR, KC_LPRN, KC_UNDS
+#define _________________ADJUST_R1_________________       CG_TOGG,  KC_AMPR, KC_ASTR, KC_LPRN, KC_UNDS
 #define _________________ADJUST_R2_________________       _______,  KC_DLR,  KC_PERC, KC_CIRC, KC_QUOT
 #define _________________ADJUST_R3_________________       _______,  KC_EXLM, KC_AT,   KC_HASH, KC_COLN
