@@ -9,6 +9,8 @@
 
 #include "persistent.h"
 
+#include <stdio.h>
+
 #include "hardware/structs/rosc.h"
 
 // Fonts mono2
@@ -29,7 +31,7 @@
 #include "graphics/numbers/undef.qgf.h"
 
 static const char *caps     = "Caps";
-static const char *revision = "rev4.1     ";
+static const char *revision = "rev4.1";
 
 static painter_font_handle_t Retron27;
 static painter_font_handle_t Retron27_underline;
@@ -45,10 +47,8 @@ painter_device_t lcd_surface;
 led_t last_led_usb_state = {0};
 layer_state_t last_layer_state = {0};
 
-static uint8_t prev_wpm = 0;
-uint16_t wpm_display_timer = 0;
-static bool reset_display_timer = true;
 static user_config_t last_user_config;
+static bool display_needs_refresh = true;
 
 #define GRID_WIDTH 27
 #define GRID_HEIGHT 48
@@ -187,24 +187,27 @@ void add_cell_cluster() {
     }
 }
 
-void update_display(void) {
-    static bool first_run_led = false;
+static void draw_bottom_line(const char *text, uint8_t hue, uint8_t sat, uint8_t val) {
+    uint16_t top = LCD_HEIGHT - Retron27->line_height - 5;
+
+    qp_rect(lcd_surface, 0, top, LCD_WIDTH - 1, top + Retron27->line_height - 1, HSV_BLACK, true);
+    qp_drawtext_recolor(lcd_surface, 5, top, Retron27, text, hue, sat, val, HSV_BLACK);
+}
+
+bool update_display(void) {
     static bool first_run_layer = false;
+    static bool caps_state_initialized = false;
+    static bool previous_caps_state = false;
+    static bool bottom_line_initialized = false;
+    static bool bottom_line_is_typing = false;
+    static uint8_t displayed_wpm = 0;
+    static uint32_t last_wpm_display_time = 0;
+    bool display_changed = false;
 
     uint8_t current_wpm = get_current_wpm();
     bool is_typing = current_wpm > 10;
-    char wpm[8] = "WPM: ";
-    if (current_wpm < 100) {
-        strcat(wpm, " ");
-        strcat(wpm, get_u8_str(current_wpm, ' '));
-    } else {
-        strcat(wpm, get_u8_str(current_wpm, ' '));
-    }
-
-    if (reset_display_timer) {
-        wpm_display_timer = timer_read();
-        reset_display_timer = false;
-    }
+    char wpm[9];
+    snprintf(wpm, sizeof(wpm), "WPM: %3u", (unsigned int)current_wpm);
 
     if( first_run_layer == false) {
         // Load fonts
@@ -214,13 +217,17 @@ void update_display(void) {
         last_user_config.raw = 0;
     }
 
-    if (is_caps_word_on() || host_keyboard_led_state().caps_lock || first_run_led == false) {
-      qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height * 3 - 15, Retron27, caps,   HSV_CAPS_ON,   HSV_BLACK);
-      first_run_led = true;
-    } else {
-      qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height * 3 - 15, Retron27, caps,   HSV_CAPS_OFF,   HSV_BLACK);
-      first_run_led = true;
-    }  
+    bool caps_on = is_caps_word_on() || host_keyboard_led_state().caps_lock;
+    if (!caps_state_initialized || caps_on != previous_caps_state) {
+        if (caps_on) {
+            qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height * 3 - 15, Retron27, caps, HSV_CAPS_ON, HSV_BLACK);
+        } else {
+            qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height * 3 - 15, Retron27, caps, HSV_CAPS_OFF, HSV_BLACK);
+        }
+        previous_caps_state = caps_on;
+        caps_state_initialized = true;
+        display_changed = true;
+    }
 
     // Display an indicator that I am in macOS mode.
     char settings[14] = "VLK OSX";
@@ -231,17 +238,26 @@ void update_display(void) {
     if (user_config.macos_enabled != last_user_config.macos_enabled) {
         qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height * 2 - 10, Retron27, settings,    HSV_NUM_OFF,    HSV_BLACK);
         last_user_config.raw = user_config.raw;
+        display_changed = true;
     }
 
     // Display Halcyon Kyria revision number when idle; wpm otherwise.
     if (is_typing) {
-        if (timer_elapsed(wpm_display_timer) > 2000) {
-            qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height - 5,      Retron27, wpm,      HSV_SCROLL_ON, HSV_BLACK);
-            prev_wpm = current_wpm;
-            reset_display_timer = true;
+        bool mode_changed = !bottom_line_initialized || !bottom_line_is_typing;
+        bool wpm_changed = current_wpm != displayed_wpm;
+        if (mode_changed || (wpm_changed && timer_elapsed32(last_wpm_display_time) >= 2000)) {
+            draw_bottom_line(wpm, HSV_SCROLL_ON);
+            bottom_line_initialized = true;
+            bottom_line_is_typing = true;
+            displayed_wpm = current_wpm;
+            last_wpm_display_time = timer_read32();
+            display_changed = true;
         }
-    } else {
-        qp_drawtext_recolor(lcd_surface, 5, LCD_HEIGHT - Retron27->line_height - 5,      Retron27, revision, HSV_SCROLL_OFF, HSV_BLACK);
+    } else if (!bottom_line_initialized || bottom_line_is_typing) {
+        draw_bottom_line(revision, HSV_SCROLL_OFF);
+        bottom_line_initialized = true;
+        bottom_line_is_typing = false;
+        display_changed = true;
     }
 
     if(last_layer_state != layer_state || first_run_layer == false) {
@@ -285,7 +301,10 @@ void update_display(void) {
         qp_close_image(layer_number);
         last_layer_state = layer_state;
         first_run_layer = true;
+        display_changed = true;
     }
+
+    return display_changed;
 }
 
 // Called from halcyon.c
@@ -296,6 +315,7 @@ void module_suspend_power_down_kb(void) {
 // Called from halcyon.c
 void module_suspend_wakeup_init_kb(void) {
     qp_power(lcd, true);
+    display_needs_refresh = true;
 }
 
 // Called from halcyon.c
@@ -330,6 +350,7 @@ bool module_post_init_kb(void) {
 bool display_module_housekeeping_task_kb(bool second_display) {
     if(!display_module_housekeeping_task_user(second_display)) { return false; }
 
+    bool display_changed = false;
     if(second_display) {
         static uint32_t last_draw = 0;
         static bool second_display_set = false;
@@ -345,6 +366,7 @@ bool display_module_housekeeping_task_kb(bool second_display) {
         if (timer_elapsed32(last_draw) >= 100) { // Throttle to 10 fps
             draw_grid();
             update_grid();
+            display_changed = true;
 
             if (previous_matrix_activity_time != last_matrix_activity_time()) {
                 color_value = rand() % 8;
@@ -358,12 +380,14 @@ bool display_module_housekeeping_task_kb(bool second_display) {
 
     // Update display information (layers, numlock, etc.)
     if(!second_display) {
-        update_display();
+        display_changed = update_display();
     }
 
-    // Move surface to lcd
-    qp_surface_draw(lcd_surface, lcd, 0, 0, 0);
-    qp_flush(lcd);
+    if (display_changed || display_needs_refresh) {
+        qp_surface_draw(lcd_surface, lcd, 0, 0, 0);
+        qp_flush(lcd);
+        display_needs_refresh = false;
+    }
 
     return true;
 }
