@@ -224,7 +224,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 #endif
 
     switch (keycode) {
-        case MACOS_L:  // This allows me to toggle macOS relevant adjusting of modifiers
+        case MAC_TOG:  // This allows me to toggle macOS relevant adjusting of modifiers
             if (record->event.pressed) {
                 user_config.macos_enabled ^= 1; // Toggles the status
                 eeconfig_update_user(user_config.raw); // Writes the new status to EEPROM

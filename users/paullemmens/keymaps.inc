@@ -121,13 +121,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
   // UG_TOGG ,_______ ,_______ ,_______ ,_______ ,_______ ,RGB_M_P ,RGB_M_B ,        RGB_M_R ,RGB_M_SW,RGB_M_SN,RGB_M_K ,RGB_M_X ,RGB_M_G ,RGB_M_T ,_______ ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-  // KC_MUTE ,KC_VOLD ,KC_VOLU ,_______ ,     _______ ,    KC_NLCK ,KC_SCRL ,        KC_INS  ,MACOS_L ,    DEFAU_L ,     _______ ,_______ ,_______ ,_______
+  // KC_MUTE ,KC_VOLD ,KC_VOLU ,_______ ,     _______ ,    KC_NLCK ,KC_SCRL ,        KC_INS  ,MAC_TOG ,    DEFAU_L ,     _______ ,_______ ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
      _______ ,_________________FUNC_LEFT_________________ ,                                            _________________FUNC_RIGHT________________ ,_______ ,
      VK_TOGG ,_________________ADJUST_L1_________________ ,_______ ,                          _______ ,_________________ADJUST_R1_________________ ,KC_UNDS ,
      CW_TOGG ,_________________ADJUST_L2_________________ ,_______ ,                          _______ ,_________________ADJUST_R2_________________ ,_______ ,
      UG_TOGG ,_________________ADJUST_L3_________________ ,_______ ,EE_CLR  ,        DB_TOGG ,WINDO_L ,_________________ADJUST_R3_________________ ,_______ ,
-     KC_MUTE ,KC_VOLD ,KC_VOLU ,KC_MUTE ,     _______ ,    KC_NUM  ,KC_SCRL ,        KC_INS  ,MACOS_L ,    DEFAU_L ,     COLEMAK ,_______ ,_______ ,_______
+     KC_MUTE ,KC_VOLD ,KC_VOLU ,KC_MUTE ,     _______ ,    KC_NUM  ,KC_SCRL ,        KC_INS  ,MAC_TOG ,    DEFAU_L ,     COLEMAK ,_______ ,_______ ,_______
   )
 };
 #else // "base" keymaps for the kyria(s).
@@ -284,10 +284,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * |--------+------+------+------+------+------|                              |------+------+------+------+------+--------|
  * |  CAPSW | SAI  | HUI  | VAI  | SPDU | EFFU |                              |      |  $   |  %   |  ^   | ' "  |        |
  * |--------+------+------+------+------+------+-------------.  ,-------------+------+------+------+------+------+--------|
- * | RMTOG  | SAD  | HUD  | VAD  | SPDD | EFFD |      |      |  |      | Win  |      |  !   |  @   |  #   |  :   |        |
+ * | RMTOG  | SAD  | HUD  | VAD  | SPDD | EFFD |      |EE_CLR|  |      | Win  |      |  !   |  @   |  #   |  :   |        |
  * `----------------------+------+------+------+------+------|  |------+------+------+------+------+----------------------'
- *                        | Mute |      |      | NumLk|Scrllk|  |Insert| OSX  |QWERTY|COLEMA|      |
- *                        |      |      |      |      |      |  |      |      |      |      |      |
+ *                        | Mute |      |      | NumLk|Scrllk|  |Insert| Mac  | Mod  |COLEMA|      |
+ *                        |      |      |      |      |      |  |      | set  |QWERTY|      |      |
  *                        `----------------------------------'  `----------------------------------'
  */
 #ifdef RGB_MATRIX_ENABLE
@@ -295,7 +295,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       VK_TOGG, _________________ADJUST_L1_________________,                                     _________________ADJUST_R1_________________, _______,
       CW_TOGG, _________________ADJUST_L2_________________,                                     _________________ADJUST_R2_________________, _______,
       RM_TOGG, _________________ADJUST_L3_________________, _______, EE_CLR,  DB_TOGG, WINDO_L, _________________ADJUST_R3_________________, _______,
-                                 KC_MUTE, _______, _______, KC_NUM,  KC_SCRL, KC_INS,  MACOS_L, DEFAU_L, COLEMAK, _______
+                                 KC_MUTE, _______, _______, KC_NUM,  KC_SCRL, KC_INS,  MAC_TOG, DEFAU_L, COLEMAK, _______
     )
 #endif // RGB_MATRIX_ENABLE
 #ifdef RGBLIGHT_ENABLE
@@ -303,7 +303,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       VK_TOGG, _________________ADJUST_L1_________________,                                     _________________ADJUST_R1_________________, _______,
       CW_TOGG, _________________ADJUST_L2_________________,                                     _________________ADJUST_R2_________________, _______,
       UG_TOGG, _________________ADJUST_L3_________________, _______, EE_CLR,  DB_TOGG, WINDO_L, _________________ADJUST_R3_________________, _______,
-                                 KC_MUTE, _______, _______, KC_NUM,  KC_SCRL, KC_INS,  MACOS_L, DEFAU_L, COLEMAK, _______
+                                 KC_MUTE, _______, _______, KC_NUM,  KC_SCRL, KC_INS,  MAC_TOG, DEFAU_L, COLEMAK, _______
     )
 #endif // RGBLIGHT_ENABLE
 

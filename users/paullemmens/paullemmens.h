@@ -74,7 +74,7 @@ enum custom_keycodes {
     MT_OUMLA = SAFE_RANGE,
     MT_EACUT,
     MT_RCBR,
-    MACOS_L
+    MAC_TOG
 };
 #define OU_LCTL LCTL_T(MT_OUMLA)
 #define EA_LSFT LSFT_T(MT_EACUT)
