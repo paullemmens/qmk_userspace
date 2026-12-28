@@ -230,6 +230,24 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 eeconfig_update_user(user_config.raw); // Writes the new status to EEPROM
             }
             break;
+        case WINDO_L: // Catch the windows layer to also disable macOS in eeprom.
+            if (record->event.pressed) {
+                user_config.macos_enabled = false;
+                eeconfig_update_user(user_config.raw); // Writes the new status to EEPROM
+
+                tap_code16(PDF(_MOD_QW_WIN));
+                return false;
+            }
+            break;
+        case DEFAU_L: // Catch the default layer to also enable macOS in eeprom.
+            if (record->event.pressed) {
+                user_config.macos_enabled = true;
+                eeconfig_update_user(user_config.raw); // Writes the new status to EEPROM
+
+                tap_code16(PDF(_MOD_QWERTY));
+                return false;
+            }
+            break;
         case OU_LCTL:
             if (record->tap.count && record->event.pressed) {
                 // send advanced keycode, etc.
