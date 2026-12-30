@@ -27,7 +27,7 @@
       KC_ESC,   KC_1,    KC_2,    KC_3,    KC_4,  KC_5,                                             KC_6, KC_7, KC_8,    KC_9,   KC_0,     KC_BSPC, \
       KC_TAB,   K01,     K02,     K03,     K04,   K05,  KC_ADJ6,                           KC_ADSL, K06,  K07,  K08,     K09,    K0A,      KC_BSPC, \
       KC_ESC,   K11,     K12,     K13,     K14,   K15,  KC_RALB,                           KC_RARB, K16,  K17,  K18,     K19,    K1A,      KC_QUOT, \
-      KC_LSFT,  K21,     K22,     K23,     K24,   K25,  CL_QWER,  _______,       DEL_RAI,  BS_LALT, K26,  K27,  K28,     K29,    K2A,      KC_RSFT, \
+      KC_LSFT,  K21,     K22,     K23,     K24,   K25,  CL_QWER,  ALT_TAB,       DEL_RAI,  BS_LALT, K26,  K27,  K28,     K29,    K2A,      KC_RSFT, \
       KC_LCTL,  RAISE_L, KC_LGUI, KC_LOPT,   SPC_LWR,   KC_LCMD,  TG(_RAISE),    KC_RCMD,  ENT_RSF,   KC_SPC,   KC_ROPT, KC_APP, KC_RCTL,  RAISE_L \
     )
 

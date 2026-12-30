@@ -23,6 +23,7 @@
 #define SGUI_LWR    LM(_LOWER, MOD_LSFT|MOD_LGUI)
 #define OSX_DSP     LM(_LOWER, MOD_LCTL|MOD_LALT|MOD_LGUI)
 #define GUI_LWR     LM(_LOWER, MOD_LGUI)
+#define ALT_TAB     LALT(KC_TAB)
 
 // Following trick from https://discord.com/channels/440868230475677696/869812721552601088/1090742812670185605
 // that refers to https://docs.qmk.fm/#/mod_tap?id=changing-hold-function.

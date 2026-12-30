@@ -248,6 +248,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
             }
             break;
+#ifdef REDOX_MAP
+        case ALT_TAB:
+            if (record->event.pressed) {
+              if (user_config.macos_enabled) {
+                tapcode16(LCMD(KC_TAB));
+              } else {
+                tapcode16(LALT(KC_TAB));
+              }
+              return false;
+            }
+            break;
+#endif
         case OU_LCTL:
             if (record->tap.count && record->event.pressed) {
                 // send advanced keycode, etc.
